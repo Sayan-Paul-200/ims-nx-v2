@@ -1,0 +1,9 @@
+{
+  "name": "@invoice-management-system/app",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.1.0"
+  }
+}

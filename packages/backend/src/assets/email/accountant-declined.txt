@@ -1,0 +1,19 @@
+Hello {{recipientName}},
+
+Your invoice has been DECLINED by the accountant.
+
+--- Invoice Details ---
+Invoice Number: {{invoiceNumber}}
+Project: {{projectName}}
+Amount: ₹{{totalAmount}}
+Declined By: {{actionByUserName}}
+Date: {{actionDate}}
+
+{{#rejectionReason}}
+Reason for Decline:
+{{rejectionReason}}
+{{/rejectionReason}}
+
+Please review the details, make necessary corrections, and resubmit if appropriate.
+
+© {{year}} Invoice Management System

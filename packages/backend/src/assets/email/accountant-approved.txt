@@ -1,0 +1,14 @@
+Hello {{recipientName}},
+
+Your invoice has been APPROVED by the accountant.
+
+--- Invoice Details ---
+Invoice Number: {{invoiceNumber}}
+Project: {{projectName}}
+Amount: ₹{{totalAmount}}
+Approved By: {{actionByUserName}}
+Date: {{actionDate}}
+
+The invoice will now proceed to the next stage of processing.
+
+© {{year}} Invoice Management System

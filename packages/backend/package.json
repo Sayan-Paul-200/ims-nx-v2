@@ -1,0 +1,16 @@
+{
+  "name": "@invoice-management-system/backend",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@ilovepdf/ilovepdf-nodejs": "^0.3.1",
+    "@types/cors": "^2.8.19",
+    "bullmq": "^5.69.1",
+    "cors": "^2.8.6",
+    "express": "^4.21.2",
+    "ioredis": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/ioredis": "^4.28.10"
+  }
+}

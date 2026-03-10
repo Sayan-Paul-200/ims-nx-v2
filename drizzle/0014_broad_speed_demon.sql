@@ -1,0 +1,1 @@
+ALTER TABLE "invoice" ADD COLUMN "update_history" text DEFAULT '[]'::jsonb;

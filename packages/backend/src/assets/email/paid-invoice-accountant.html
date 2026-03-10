@@ -1,0 +1,430 @@
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>Payment Notification</title>
+  <style type="text/css">
+    /* Client-specific Resets */
+    body,
+    table,
+    td,
+    a {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+
+    table {
+      border-collapse: collapse !important;
+    }
+
+    body {
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      background-color: #f4f6f8;
+    }
+
+    /* Styles */
+    .email-body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #ffffff;
+      padding: 30px 20px 10px 20px;
+      text-align: center;
+      border-bottom: 3px solid #0056b3;
+    }
+
+    .hero-section {
+      padding: 40px 30px;
+      text-align: center;
+      background: linear-gradient(to bottom, #f9fcff, #ffffff);
+    }
+
+    .content-section {
+      padding: 0 40px 40px 40px;
+    }
+
+    .invoice-card {
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .invoice-row td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #e9ecef;
+      color: #555555;
+      font-size: 14px;
+    }
+
+    .invoice-row:last-child td {
+      border-bottom: none;
+    }
+
+    .label {
+      font-weight: 600;
+      color: #8898aa;
+      width: 40%;
+    }
+
+    .value {
+      font-weight: 500;
+      color: #333333;
+      text-align: right;
+    }
+
+    .status-badge {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid #c3e6cb;
+      margin-top: 5px;
+    }
+
+    .alert-box {
+      background-color: #fff3cd;
+      border: 1px solid #ffeeba;
+      color: #856404;
+      padding: 15px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 25px;
+    }
+
+    .audit-trail {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eeeeee;
+      font-size: 12px;
+      color: #999999;
+    }
+
+    .button {
+      background-color: #0056b3;
+      color: #ffffff;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .footer {
+      background-color: #f4f6f8;
+      padding: 30px;
+      text-align: center;
+      font-size: 12px;
+      color: #999999;
+    }
+
+    .footer a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 600px) {
+      .content-section {
+        padding: 0 20px 30px 20px !important;
+      }
+
+      .label {
+        display: block;
+        width: 100%;
+        padding-bottom: 5px !important;
+      }
+
+      .value {
+        display: block;
+        width: 100%;
+        text-align: left !important;
+        padding-top: 0 !important;
+      }
+    }
+
+    /* Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+
+      body,
+      .email-body {
+        background-color: #121212 !important;
+      }
+
+      .email-container {
+        background-color: #1e1e1e !important;
+        box-shadow: none !important;
+        border: 1px solid #333333;
+      }
+
+      .header {
+        background-color: #1e1e1e !important;
+        border-bottom-color: #0056b3 !important;
+      }
+
+      .header h1 {
+        color: #ffffff !important;
+      }
+
+      .hero-section {
+        background: linear-gradient(to bottom, #1e1e1e, #1e1e1e) !important;
+      }
+
+      .hero-section h2 {
+        color: #ffffff !important;
+      }
+
+      .hero-section p {
+        color: #aaaaaa !important;
+      }
+
+      .content-section p {
+        color: #dddddd !important;
+      }
+
+      .invoice-card {
+        background-color: #2c2c2c !important;
+        border-color: #444444 !important;
+      }
+
+      .invoice-row td {
+        border-bottom-color: #444444 !important;
+        color: #bbbbbb !important;
+      }
+
+      .label {
+        color: #aaaaaa !important;
+      }
+
+      .value {
+        color: #ffffff !important;
+      }
+
+      .status-badge {
+        background-color: #0f5132 !important;
+        color: #d1e7dd !important;
+        border-color: #0f5132 !important;
+      }
+
+      .alert-box {
+        background-color: #332b00 !important;
+        border-color: #665c1f !important;
+        color: #ffda6a !important;
+      }
+
+      .audit-trail {
+        border-top-color: #444444 !important;
+        color: #888888 !important;
+      }
+
+      .audit-trail td {
+        color: #aaaaaa !important;
+      }
+
+      .audit-trail a {
+        color: #90caf9 !important;
+      }
+
+      .footer,
+      .footer p {
+        background-color: #121212 !important;
+        color: #888888 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="email-body">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td align="center" style="padding: 40px 0">
+        <table class="email-container" border="0" cellpadding="0" cellspacing="0" width="100%">
+          <tr>
+            <td class="header" align="center" style="text-align: center">
+              <img src="https://annuprojects.com/wp-content/uploads/2024/03/logo.png" alt="Annu Projects Ltd."
+                width="150" style="max-width: 40px; height: 40px" />
+              <h1 style="
+                    margin: 0;
+                    color: #030303;
+                    font-size: 28px;
+                    font-weight: 700;
+                  ">
+                Annu Projects Ltd.
+              </h1>
+            </td>
+          </tr>
+          <tr>
+            <td class="hero-section">
+              <table border="0" cellpadding="0" cellspacing="0" align="center" style="margin: 0 auto">
+                <tr>
+                  <td style="padding-right: 15px; vertical-align: middle">
+                    <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Success" width="60"
+                      height="60" style="
+                          display: block;
+                          width: 60px;
+                          height: 60px;
+                          border-radius: 50%;
+                        " />
+                  </td>
+                  <td style="text-align: left; vertical-align: middle">
+                    <h2 style="
+                          margin: 0 0 5px 0;
+                          color: #333333;
+                          font-size: 24px;
+                        ">
+                      Payment Received
+                    </h2>
+                    <p style="margin: 0; color: #666666; font-size: 16px">
+                      Invoice #{{invoiceNumber}} is fully paid.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="content-section">
+              <p style="color: #555555; font-size: 15px; line-height: 24px">
+                Hello {{recipientName}},
+              </p>
+              <p style="color: #555555; font-size: 15px; line-height: 24px">
+                We are pleased to inform you that the payment for the project
+                <strong>{{projectName}}</strong> has been processed
+                successfully by {{actionByUserName}}.
+              </p>
+
+              <table class="invoice-card" border="0" cellpadding="0" cellspacing="0">
+                <tr class="invoice-row">
+                  <td class="label">Invoice Number</td>
+                  <td class="value">{{invoiceNumber}}</td>
+                </tr>
+                <tr class="invoice-row">
+                  <td class="label">Invoice Date</td>
+                  <td class="value">{{invoiceDate}}</td>
+                </tr>
+                <tr class="invoice-row">
+                  <td class="label">Amount Received</td>
+                  <td class="value" style="font-size: 16px; color: #28a745">
+                    {{totalAmount}}
+                  </td>
+                </tr>
+                <tr class="invoice-row">
+                  <td class="label">Current Status</td>
+                  <td class="value">
+                    <span class="status-badge">PAID</span>
+                  </td>
+                </tr>
+              </table>
+
+              <div class="alert-box">
+                <strong>⚠️ Action Required: Reconciliation</strong><br />
+                Although this invoice is paid, it has been flagged for
+                accounting reconciliation. Please review this transaction in
+                your ledger.
+              </div>
+
+              <center>
+                <a href="http://localhost:4200/#/accountant/invoice/{{invoiceId}}" class="button"
+                  style="color: #ffffff">View Invoice Details</a>
+              </center>
+
+              <div class="audit-trail">
+                <p style="margin: 0 0 5px 0">
+                  <strong>TRANSACTION AUDIT LOG</strong>
+                </p>
+                <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="20" valign="top">📝</td>
+                    <td style="color: #777; padding-bottom: 5px">
+                      <strong>Action By:</strong> {{actionByUserName}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td width="20" valign="top">📧</td>
+                    <td style="color: #777; padding-bottom: 5px">
+                      <strong>Email ID:</strong>
+                      <a href="mailto:{{actionByUserEmail}}"
+                        style="color: #777; text-decoration: underline">{{actionByUserEmail}}</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td width="20" valign="top">🕒</td>
+                    <td style="color: #777">
+                      <strong>Timestamp:</strong> {{actionDate}}
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="footer">
+              <p style="margin-bottom: 10px">
+                <strong>Need Help?</strong> Contact our finance team at
+                <a href="mailto:finance@annuprojects.com">finance@annuprojects.com</a>
+              </p>
+              <p style="margin-bottom: 20px">
+                Annu Projects Ltd. • 123 Business Park, Innovation Drive •
+                City, Country
+              </p>
+              <p style="color: #cccccc">
+                &copy; {{year}} Annu Projects Ltd. All rights reserved.<br />
+                You are receiving this email because you are listed as a
+                contact for this project.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>

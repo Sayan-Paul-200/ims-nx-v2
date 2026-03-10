@@ -1,0 +1,18 @@
+Hello {{recipientName}},
+
+An invoice has been marked as PAID by {{actionByUserName}}.
+
+--- Invoice Details ---
+Invoice Number: {{invoiceNumber}}
+Project:        {{projectName}}
+Invoice Date:   {{invoiceDate}}
+Amount:         {{totalAmount}}
+Status:         Paid
+-----------------------
+
+This invoice requires your attention for accounting reconciliation.
+
+Action performed by: {{actionByUserName}} ({{actionByUserEmail}})
+Date: {{actionDate}}
+
+(c) {{year}} Annu Projects Ltd.

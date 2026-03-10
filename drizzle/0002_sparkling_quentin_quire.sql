@@ -1,0 +1,2 @@
+CREATE TYPE "public"."accountant_approval_status" AS ENUM('waiting for approval', 'Approved', 'Decline');--> statement-breakpoint
+ALTER TABLE "invoice" ADD COLUMN "accountant_status" "accountant_approval_status";

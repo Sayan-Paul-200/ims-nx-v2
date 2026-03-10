@@ -1,0 +1,8 @@
+.footerRow {
+  border-top: 2.5px solid
+    light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));
+  background-color: light-dark(
+    var(--mantine-color-gray-0),
+    var(--mantine-color-dark-6)
+  );
+}

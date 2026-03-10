@@ -1,0 +1,1 @@
+ALTER TABLE "invoice" ADD COLUMN "rejection_reason" text;

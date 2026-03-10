@@ -1,0 +1,14 @@
+Hello {{recipientName}},
+
+A bulk import of invoices has been performed by {{actionByUserName}}.
+
+--- Import Summary ---
+Total Paid Invoices Imported: {{totalPaidInvoices}}
+Action Date: {{actionDate}}
+-----------------------
+
+These invoices require your attention for accounting reconciliation.
+
+Action performed by: {{actionByUserName}} ({{actionByUserEmail}})
+
+(c) {{year}} Annu Projects Ltd.

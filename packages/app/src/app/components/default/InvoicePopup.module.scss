@@ -1,0 +1,22 @@
+.creatorSection {
+  background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+}
+
+.paidSection {
+  background-color: light-dark(var(--mantine-color-green-0), var(--mantine-color-green-9));
+  color: light-dark(var(--mantine-color-green-9), var(--mantine-color-white));
+
+  // Ensure inner texts inherit this color if not overridden
+  :global(.mantine-Text-root) {
+    color: inherit;
+  }
+}
+
+.balanceSection {
+  background-color: light-dark(var(--mantine-color-red-0), var(--mantine-color-red-9));
+  color: light-dark(var(--mantine-color-red-9), var(--mantine-color-white));
+
+  :global(.mantine-Text-root) {
+    color: inherit;
+  }
+}
